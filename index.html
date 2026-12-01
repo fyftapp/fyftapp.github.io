@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fyft</title>
+<meta name="description" content="See how many people are going before you head out. Parties, concerts and live music in Skopje.">
+<!-- Served by GitHub Pages: https://fyftapp.github.io/ (the link in Fyft's
+     Instagram bio). Kept in this repo's /docs and copied to the public
+     fyftapp/fyftapp.github.io repo. -->
+<style>
+  :root { --bg:#0b0b0f; --card:#15151b; --text:#f2f2f5; --soft:#d0d0d8; --muted:#a6a6b2; --accent:#f08ce9; --border:#4a2748; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#e6e7eb; --card:#ffffff; --text:#1a1b20; --soft:#3a3c44; --muted:#62646d; --accent:#a3279f; --border:#d2d4da; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--soft); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:56px 16px 64px; }
+  .logo { color:var(--accent); font-size:44px; font-weight:800; letter-spacing:-1px; margin:0; }
+  h1 { color:var(--text); font-size:26px; line-height:1.25; margin:12px 0 8px; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:24px 0; }
+  .meter { display:flex; justify-content:space-between; align-items:baseline; }
+  .count { color:var(--text); font-size:26px; font-weight:800; }
+  .count span { color:var(--muted); font-size:14px; font-weight:600; }
+  .busy { color:#22c55e; font-weight:800; }
+  .track { height:6px; border-radius:3px; background:#3d3d4a; margin-top:8px; overflow:hidden; }
+  .fill { width:62%; height:100%; background:#22c55e; }
+  .soon { color:var(--text); font-weight:700; }
+  a { color:var(--accent); }
+  footer { margin-top:40px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="logo">fyft</p>
+  <h1>See how many people are going before you head out.</h1>
+  <p>Parties, concerts and live music in Skopje, with a live crowd meter on every event. Nobody sees who is going, only how many.</p>
+
+  <div class="box" aria-hidden="true">
+    <div class="meter"><div class="count">48 <span>/ 80 going</span></div><div class="busy">Busy</div></div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+
+  <p class="soon">Coming soon to Google Play.</p>
+  <p>Organizers and venues: write to <a href="mailto:fyftapp@gmail.com">fyftapp@gmail.com</a>.</p>
+
+  <footer>
+    <a href="privacy/">Privacy policy</a> · <a href="delete-account/">Delete your account</a>
+  </footer>
+</main>
+</body>
+</html>
