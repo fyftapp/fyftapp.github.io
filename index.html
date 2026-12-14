@@ -3,50 +3,273 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fyft</title>
-<meta name="description" content="See how many people are going before you head out. Parties, concerts and live music in Skopje.">
+<title>Fyft · See how many people are going</title>
+<meta name="description" content="Parties, concerts and live music in Skopje, with a live crowd meter on every event. See how many people are going before you head out.">
+<meta property="og:title" content="Fyft · See how many people are going">
+<meta property="og:description" content="Parties, concerts and live music in Skopje, with a live crowd meter on every event.">
+<meta property="og:image" content="https://fyftapp.github.io/assets/og.png">
+<meta property="og:url" content="https://fyftapp.github.io/">
+<meta name="theme-color" content="#0b0b0f">
 <!-- Served by GitHub Pages: https://fyftapp.github.io/ (the link in Fyft's
      Instagram bio). Kept in this repo's /docs and copied to the public
-     fyftapp/fyftapp.github.io repo. -->
+     fyftapp/fyftapp.github.io repo. Dark only, like the app. No trackers,
+     no external fonts or scripts. Never put a personal name on this page. -->
 <style>
-  :root { --bg:#0b0b0f; --card:#15151b; --text:#f2f2f5; --soft:#d0d0d8; --muted:#a6a6b2; --accent:#f08ce9; --border:#4a2748; }
-  @media (prefers-color-scheme: light) {
-    :root { --bg:#e6e7eb; --card:#ffffff; --text:#1a1b20; --soft:#3a3c44; --muted:#62646d; --accent:#a3279f; --border:#d2d4da; }
+  :root {
+    --bg:#0b0b0f; --card:#15151b; --card2:#1d1d25; --text:#f2f2f5; --soft:#d0d0d8;
+    --muted:#9a9aa6; --accent:#dc5ad8; --bright:#f08ce9; --border:#2e2532; --track:#3d3d4a;
+    --green:#22c55e; --lime:#a3e635; --amber:#f5b83d; --orange:#fb923c;
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--soft); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:56px 16px 64px; }
-  .logo { color:var(--accent); font-size:44px; font-weight:800; letter-spacing:-1px; margin:0; }
-  h1 { color:var(--text); font-size:26px; line-height:1.25; margin:12px 0 8px; }
-  .box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:24px 0; }
-  .meter { display:flex; justify-content:space-between; align-items:baseline; }
-  .count { color:var(--text); font-size:26px; font-weight:800; }
-  .count span { color:var(--muted); font-size:14px; font-weight:600; }
-  .busy { color:#22c55e; font-weight:800; }
-  .track { height:6px; border-radius:3px; background:#3d3d4a; margin-top:8px; overflow:hidden; }
-  .fill { width:62%; height:100%; background:#22c55e; }
-  .soon { color:var(--text); font-weight:700; }
-  a { color:var(--accent); }
-  footer { margin-top:40px; font-size:14px; color:var(--muted); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--soft); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--bright); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  h1,h2,h3 { color:var(--text); line-height:1.15; margin:0; letter-spacing:-0.02em; }
+
+  /* header */
+  header { position:sticky; top:0; z-index:5; background:rgba(11,11,15,.85); backdrop-filter:blur(10px); border-bottom:1px solid #1c1820; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { display:block; height:30px; }
+  nav a { color:var(--soft); text-decoration:none; font-weight:600; font-size:15px; margin-left:22px; }
+  nav a:hover { color:var(--text); }
+  @media (max-width:640px) { nav .hide-sm { display:none; } }
+
+  /* buttons: outline, the accent is never a fill (same rule as the app) */
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:700; font-size:16px; text-decoration:none; border:2px solid var(--accent); color:var(--text); background:rgba(220,90,216,.08); }
+  .btn:hover { background:rgba(220,90,216,.18); }
+  .btn.ghost { border-color:#3a3340; background:transparent; }
+  .btn svg { width:20px; height:20px; }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; padding:72px 0 88px; }
+  .hero::before { content:""; position:absolute; inset:-30% -10% auto auto; width:780px; height:780px; background:radial-gradient(closest-side,rgba(220,90,216,.35),transparent); pointer-events:none; }
+  .hero::after { content:""; position:absolute; left:-260px; bottom:-320px; width:700px; height:700px; background:radial-gradient(closest-side,rgba(107,60,255,.28),transparent); pointer-events:none; }
+  .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  @media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; } .hero { padding-top:40px; } }
+  .kicker { display:inline-block; background:var(--accent); color:#0b0b0f; font-weight:800; font-size:13px; letter-spacing:.12em; text-transform:uppercase; padding:5px 12px; border-radius:6px; }
+  .hero h1 { font-size:clamp(40px,6vw,68px); font-weight:800; margin:18px 0 18px; }
+  .hero h1 em { font-style:normal; color:var(--bright); }
+  .hero p.lead { font-size:20px; max-width:520px; margin:0 0 28px; }
+  .ctas { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .note { color:var(--muted); font-size:14px; margin-top:16px; }
+
+  /* phone mock */
+  .phone { justify-self:center; width:320px; max-width:100%; background:#08080b; border:10px solid #1f1f27; border-radius:44px; padding:18px 14px 22px; box-shadow:0 40px 120px rgba(220,90,216,.25), 0 0 0 1px #2c2c36; }
+  .phone .bar { display:flex; justify-content:space-between; align-items:center; margin:2px 6px 14px; }
+  .phone .bar svg { height:18px; }
+  .phone .bar span { color:var(--muted); font-size:12px; font-weight:600; }
+  .tabs { display:flex; gap:6px; margin:0 4px 12px; }
+  .tabs b { font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid #2f2f3a; color:var(--soft); font-weight:600; }
+  .tabs b.on { border-color:var(--accent); color:var(--text); }
+  .ev { background:var(--card); border:1px solid #24242d; border-radius:18px; padding:14px; margin-bottom:10px; }
+  .ev .top { display:flex; justify-content:space-between; gap:8px; }
+  .ev .when { color:var(--bright); font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .ev h3 { font-size:16px; margin:3px 0 2px; }
+  .ev .where { color:var(--muted); font-size:12px; }
+  .live { align-self:flex-start; font-size:10px; font-weight:800; color:#0b0b0f; background:var(--green); padding:2px 7px; border-radius:5px; letter-spacing:.06em; }
+  .meter { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; }
+  .meter .n { color:var(--text); font-weight:800; font-size:20px; }
+  .meter .n span { color:var(--muted); font-size:12px; font-weight:600; }
+  .meter .l { font-weight:800; font-size:13px; }
+  .track { height:6px; border-radius:3px; background:var(--track); margin-top:6px; overflow:hidden; }
+  .track i { display:block; height:100%; border-radius:3px; }
+
+  /* sections */
+  section { padding:88px 0; }
+  section.alt { background:linear-gradient(180deg,#0f0d14,#0b0b0f); border-top:1px solid #1a1620; border-bottom:1px solid #1a1620; }
+  .eyebrow { color:var(--bright); font-weight:800; font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+  h2 { font-size:clamp(30px,4vw,44px); font-weight:800; margin:10px 0 14px; }
+  .sub { max-width:620px; font-size:18px; margin:0 0 40px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  @media (max-width:860px) { .grid3,.grid2 { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid #24242d; border-radius:22px; padding:26px; }
+  .card h3 { font-size:20px; margin:14px 0 8px; }
+  .card p { margin:0; color:var(--soft); }
+  .step { color:var(--accent); font-weight:800; font-size:44px; line-height:1; }
+  .ico { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:rgba(220,90,216,.12); border:1px solid rgba(220,90,216,.35); }
+  .ico svg { width:24px; height:24px; stroke:var(--bright); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  .labels { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .labels span { font-size:14px; font-weight:700; padding:7px 13px; border-radius:999px; background:var(--card2); border:1px solid #2a2a33; }
+
+  .clubs { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  @media (max-width:860px) { .clubs { grid-template-columns:1fr; } }
+  .clubs ul { list-style:none; padding:0; margin:0 0 28px; }
+  .clubs li { padding:12px 0 12px 34px; position:relative; border-bottom:1px solid #1f1c24; }
+  .clubs li::before { content:""; position:absolute; left:4px; top:20px; width:14px; height:8px; border-left:3px solid var(--bright); border-bottom:3px solid var(--bright); transform:rotate(-45deg); }
+  .stat { background:var(--card); border:1px solid #24242d; border-radius:22px; padding:26px; }
+  .stat .big { color:var(--text); font-size:56px; font-weight:800; line-height:1; }
+  .stat .big span { color:var(--muted); font-size:22px; }
+
+  details { background:var(--card); border:1px solid #24242d; border-radius:16px; padding:18px 22px; margin-bottom:12px; }
+  summary { cursor:pointer; color:var(--text); font-weight:700; font-size:18px; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--bright); font-size:24px; line-height:1; }
+  details[open] summary::after { content:"–"; }
+  details p { margin:12px 0 0; }
+
+  .final { text-align:center; }
+  .final .sub { margin-left:auto; margin-right:auto; }
+  .final .ctas { justify-content:center; }
+
+  footer { border-top:1px solid #1c1820; padding:36px 0 48px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center; }
+  footer a { color:var(--soft); text-decoration:none; margin-right:18px; }
+  footer a:hover { color:var(--text); }
 </style>
 </head>
 <body>
-<main>
-  <p class="logo">fyft</p>
-  <h1>See how many people are going before you head out.</h1>
-  <p>Parties, concerts and live music in Skopje, with a live crowd meter on every event. Nobody sees who is going, only how many.</p>
 
-  <div class="box" aria-hidden="true">
-    <div class="meter"><div class="count">48 <span>/ 80 going</span></div><div class="busy">Busy</div></div>
-    <div class="track"><div class="fill"></div></div>
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="Fyft home">
+      <svg class="logo" viewBox="0 0 409.6 189.6" role="img" aria-label="fyft"><path d="M55.6 148.2L20.8 148.2L20.8 79.4L0 79.4L0 50.4L20.8 50.4L20.8 44.2Q20.8 31.8 26.2 21.9Q31.6 12 41.7 6Q51.8 0 66 0L66 0Q76.6 0 84.6 3.5Q92.6 7 98.4 12.8L98.4 12.8L76.6 34.6Q75 32.8 72.7 31.9Q70.4 31.0 67.4 31.0L67.4 31.0Q62.0 31.0 58.8 34.2Q55.6 37.4 55.6 42.8L55.6 42.8L55.6 50.4L83.2 50.4L83.2 79.4L55.6 79.4L55.6 148.2ZM154.2 189.6L119.2 189.6L140.4 143.2L103.2 50.4L140.4 50.4L157.2 106.6L174 50.4L211.2 50.4L171 148.4L154.2 189.6ZM282.2 148.2L247.4 148.2L247.4 79.4L226.6 79.4L226.6 50.4L247.4 50.4L247.4 44.2Q247.4 31.8 252.8 21.9Q258.2 12 268.3 6Q278.4 0 292.6 0L292.6 0Q303.2 0 311.2 3.5Q319.2 7 325 12.8L325 12.8L303.2 34.6Q301.6 32.8 299.3 31.9Q297 31.0 294 31.0L294 31.0Q288.6 31.0 285.4 34.2Q282.2 37.4 282.2 42.8L282.2 42.8L282.2 50.4L309.8 50.4L309.8 79.4L282.2 79.4L282.2 148.2ZM388 148.2L353.2 148.2L353.2 79.4L331.6 79.4L331.6 50.4L353.2 50.4L353.2 10L388 10L388 50.4L409.6 50.4L409.6 79.4L388 79.4L388 148.2Z" fill="#dc5ad8"/><rect x="0" y="163.6" width="106" height="26" rx="13" fill="#dc5ad8"/><rect x="192" y="163.6" width="217.6" height="26" rx="13" fill="#3d3d4a"/><rect x="192" y="163.6" width="96" height="26" rx="13" fill="#dc5ad8"/></svg>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#clubs">For clubs</a>
+      <a href="https://www.instagram.com/fyftapp/" rel="noopener">Instagram</a>
+    </nav>
   </div>
+</header>
 
-  <p class="soon">Coming soon to Google Play.</p>
-  <p>Organizers and venues: write to <a href="mailto:fyftapp@gmail.com">fyftapp@gmail.com</a>.</p>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Skopje · coming soon</span>
+        <h1>Will it be empty? <em>Check before you go.</em></h1>
+        <p class="lead">Parties, concerts and live music in Skopje, with a live crowd meter on every event. See how many people are going before you head out.</p>
+        <div class="ctas">
+          <a class="btn" href="https://www.instagram.com/fyftapp/" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            Follow @fyftapp
+          </a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <p class="note">Coming soon to Android and iPhone. Free. 18+.</p>
+      </div>
 
-  <footer>
-    <a href="privacy/">Privacy policy</a> · <a href="delete-account/">Delete your account</a>
-  </footer>
+      <div class="phone" aria-label="Example of the Fyft events list" role="img">
+        <div class="bar">
+          <svg viewBox="0 0 409.6 189.6" aria-hidden="true"><path d="M55.6 148.2L20.8 148.2L20.8 79.4L0 79.4L0 50.4L20.8 50.4L20.8 44.2Q20.8 31.8 26.2 21.9Q31.6 12 41.7 6Q51.8 0 66 0L66 0Q76.6 0 84.6 3.5Q92.6 7 98.4 12.8L98.4 12.8L76.6 34.6Q75 32.8 72.7 31.9Q70.4 31.0 67.4 31.0L67.4 31.0Q62.0 31.0 58.8 34.2Q55.6 37.4 55.6 42.8L55.6 42.8L55.6 50.4L83.2 50.4L83.2 79.4L55.6 79.4L55.6 148.2ZM154.2 189.6L119.2 189.6L140.4 143.2L103.2 50.4L140.4 50.4L157.2 106.6L174 50.4L211.2 50.4L171 148.4L154.2 189.6ZM282.2 148.2L247.4 148.2L247.4 79.4L226.6 79.4L226.6 50.4L247.4 50.4L247.4 44.2Q247.4 31.8 252.8 21.9Q258.2 12 268.3 6Q278.4 0 292.6 0L292.6 0Q303.2 0 311.2 3.5Q319.2 7 325 12.8L325 12.8L303.2 34.6Q301.6 32.8 299.3 31.9Q297 31.0 294 31.0L294 31.0Q288.6 31.0 285.4 34.2Q282.2 37.4 282.2 42.8L282.2 42.8L282.2 50.4L309.8 50.4L309.8 79.4L282.2 79.4L282.2 148.2ZM388 148.2L353.2 148.2L353.2 79.4L331.6 79.4L331.6 50.4L353.2 50.4L353.2 10L388 10L388 50.4L409.6 50.4L409.6 79.4L388 79.4L388 148.2Z" fill="#dc5ad8"/><rect x="0" y="163.6" width="106" height="26" rx="13" fill="#dc5ad8"/><rect x="192" y="163.6" width="217.6" height="26" rx="13" fill="#3d3d4a"/><rect x="192" y="163.6" width="96" height="26" rx="13" fill="#dc5ad8"/></svg>
+          <span>Tonight</span>
+        </div>
+        <div class="tabs"><b class="on">Tonight</b><b>Weekend</b><b>Party</b><b>Live</b></div>
+        <div class="ev">
+          <div class="top"><div><div class="when">Now · 23:00</div><h3>Techno Friday</h3><div class="where">Club · Centar</div></div><span class="live">LIVE</span></div>
+          <div class="meter"><div class="n">214 <span>/ 300 going</span></div><div class="l" style="color:var(--green)">Busy</div></div>
+          <div class="track"><i style="width:71%;background:var(--green)"></i></div>
+        </div>
+        <div class="ev">
+          <div class="top"><div><div class="when">Tonight · 21:30</div><h3>Jazz &amp; blues night</h3><div class="where">Bar · Debar Maalo</div></div></div>
+          <div class="meter"><div class="n">18 <span>/ 60 going</span></div><div class="l" style="color:var(--lime)">Getting busy</div></div>
+          <div class="track"><i style="width:30%;background:var(--lime)"></i></div>
+        </div>
+        <div class="ev">
+          <div class="top"><div><div class="when">Sat · 22:00</div><h3>Rooftop house party</h3><div class="where">Rooftop · Karposh</div></div></div>
+          <div class="meter"><div class="n">6 <span>/ 120 going</span></div><div class="l" style="color:var(--amber)">Quiet so far</div></div>
+          <div class="track"><i style="width:5%;background:var(--amber)"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2>Three taps to a good night</h2>
+      <p class="sub">No more guessing from old posters and empty stories. Fyft shows what is on tonight and how full it is going to be.</p>
+      <div class="grid3">
+        <div class="card"><div class="step">1</div><h3>Find what's on</h3><p>Every party, concert and live music night in Skopje, on a map and in a list. Filter by tonight, this weekend or type.</p></div>
+        <div class="card"><div class="step">2</div><h3>See the crowd</h3><p>Each event shows how many people are going, out of how many fit. One look tells you if it will be packed or empty.</p></div>
+        <div class="card"><div class="step">3</div><h3>Tap "I'm going"</h3><p>The count goes up by one, live, for everyone. Nobody sees who is going, only how many.</p></div>
+      </div>
+      <div class="labels" aria-label="Crowd labels">
+        <span style="color:var(--bright)">Be the first</span>
+        <span style="color:var(--amber)">Quiet so far</span>
+        <span style="color:var(--lime)">Getting busy</span>
+        <span style="color:var(--green)">Busy</span>
+        <span style="color:var(--orange)">Almost full</span>
+        <span style="color:#ef4444">Full</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Inside the app</div>
+      <h2>Made for going out</h2>
+      <p class="sub">Everything you need to pick a place in a minute, nothing you don't.</p>
+      <div class="grid3">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-7.6 7-12a7 7 0 0 0-14 0c0 4.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Tonight on a map</h3><p>See where things are happening around you and how busy each place is.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Live crowd meter</h3><p>The number updates live as people tap "I'm going", so you see the night fill up.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Smart alerts</h3><p>A reminder before your event, and a heads-up when it is getting busy or the time or place changes.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Your plans stay yours. Fyft only ever shows a number, never names or faces.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg></div><h3>Follow your places</h3><p>Follow your favourite venues and organizers and get told when they post something new.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></div><h3>Share with friends</h3><p>Send an event to your group in one tap and decide together where to go.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clubs" class="alt">
+    <div class="wrap clubs">
+      <div>
+        <div class="eyebrow">For clubs, bars and organizers</div>
+        <h2>Fill your night, not just your feed</h2>
+        <p class="sub" style="margin-bottom:24px">Post your events on Fyft for free and reach people in Skopje who are deciding where to go tonight.</p>
+        <ul>
+          <li>Free to list your events, with a verified badge for real venues</li>
+          <li>See how many people are going before the doors open</li>
+          <li>Your followers get a push when you post a new event</li>
+          <li>Featured in our weekly "This weekend in Skopje" posts</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn" href="mailto:fyftapp@gmail.com">Write to fyftapp@gmail.com</a>
+          <a class="btn ghost" href="https://www.instagram.com/fyftapp/" rel="noopener">DM @fyftapp</a>
+        </div>
+      </div>
+      <div class="stat" role="img" aria-label="Example: 182 of 250 going, almost full">
+        <div class="eyebrow" style="margin-bottom:12px">Your event, Saturday</div>
+        <div class="big">182 <span>/ 250 going</span></div>
+        <div class="track" style="height:10px;border-radius:5px;margin-top:16px"><i style="width:73%;background:var(--green)"></i></div>
+        <p style="margin:16px 0 0">Busy. You know the room will be full before the first guest arrives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:780px">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+      <details><summary>Is Fyft free?</summary><p>Yes. Fyft is free for people going out and free for venues to list their events.</p></details>
+      <details><summary>Can anyone see that I'm going?</summary><p>No. Fyft only shows how many people are going. Nobody, not even the venue, sees who.</p></details>
+      <details><summary>Where does it work?</summary><p>Skopje first. More cities later.</p></details>
+      <details><summary>When can I download it?</summary><p>Coming soon to Android and iPhone. Follow <a href="https://www.instagram.com/fyftapp/" rel="noopener">@fyftapp</a> to hear first.</p></details>
+      <details><summary>Who can use it?</summary><p>Fyft is for people aged 18 and over.</p></details>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2>Never walk into an empty party again.</h2>
+      <p class="sub">Fyft is coming soon to Skopje. Follow us for the weekly guide and the launch.</p>
+      <div class="ctas"><a class="btn" href="https://www.instagram.com/fyftapp/" rel="noopener">Follow @fyftapp</a></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="privacy/">Privacy policy</a>
+      <a href="delete-account/">Delete your account</a>
+      <a href="mailto:fyftapp@gmail.com">fyftapp@gmail.com</a>
+    </div>
+    <div>© 2026 Fyft · Skopje</div>
+  </div>
+</footer>
 </body>
 </html>
