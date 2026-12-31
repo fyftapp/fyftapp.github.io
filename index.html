@@ -101,6 +101,10 @@
   .pills svg { width:13px; height:13px; stroke:#8e8e9a; }
   .prev { position:absolute; left:16px; right:16px; bottom:12px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
   .prev[hidden] { display:none; }
+  .spot { display:flex; align-items:center; gap:12px; width:max-content; margin:0 auto 6px; padding:4px 6px; border-radius:999px; background:rgba(11,11,15,.86); border:1px solid #4a2748; color:var(--text); font-weight:700; }
+  .spot[hidden] { display:none; }
+  .spot button { width:28px; height:28px; border:0; border-radius:50%; background:#15151b; display:grid; place-items:center; padding:0; cursor:pointer; }
+  .spot svg { width:16px; height:16px; stroke:var(--text); }
   .pcard { display:flex; min-height:132px; background:#15151b; border:1px solid #4a2748; border-radius:16px; overflow:hidden; margin-bottom:12px; }
   .pcard img { width:116px; height:auto; align-self:stretch; flex:none; object-fit:cover; background:#1d1d25; }
   .pcard .in { flex:1; min-width:0; padding:12px; display:flex; flex-direction:column; gap:4px; }
@@ -245,31 +249,33 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>The crowd meter on every event</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Filter by night: tonight, this weekend or any date</span></li>
         </ul>
-        <p class="note">Try it: tap a pin on the phone.</p>
+        <p class="note">Try it: tap a pin on the phone, or use the arrows when a place has more than one event.</p>
       </div>
       <div class="phoneside">
         <div class="app" role="group" aria-label="Example of the Fyft map">
           <div class="view">
             <!-- x/y: pixels in assets/map.svg (scripts/make-site-map.js --at lat,lon). Never real venue names. -->
             <div class="world">
-              <b style="left:318px;top:522px">Centar</b><b style="left:196px;top:315px">Debar Maalo</b><b style="left:400px;top:290px">Old Bazaar</b><b style="left:425px;top:512px">Novo Maalo</b>
-              <button class="gpin" type="button" data-i="0" style="left:285px;top:468px" aria-label="Techno Night"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
-              <button class="gpin" type="button" data-i="1" style="left:194px;top:365px" aria-label="Jazz &amp; blues night"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
-              <button class="gpin" type="button" data-i="2" style="left:409px;top:339px" aria-label="Acoustic session"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
-              <button class="gpin" type="button" data-i="3" style="left:425px;top:485px" aria-label="Indie rock concert"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
-              <button class="gpin" type="button" data-i="4" style="left:285px;top:272px" aria-label="Rooftop house party"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <b style="left:236px;top:452px">Centar</b><b style="left:185px;top:346px">Debar Maalo</b><b style="left:418px;top:351px">Old Bazaar</b><b style="left:400px;top:215px">Chair</b>
+              <button class="gpin" type="button" data-i="0" style="left:285px;top:468px" aria-label="Neon Cellar"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="1" style="left:185px;top:330px" aria-label="Little Stage"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="2" style="left:418px;top:335px" aria-label="Old Bazaar Courtyard"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="3" style="left:395px;top:462px" aria-label="Riverside Stage"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="4" style="left:255px;top:285px" aria-label="Rooftop 9"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="5" style="left:445px;top:262px" aria-label="Hall 8"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
             </div>
             <div class="apptop" aria-hidden="true">
               <svg class="lg" viewBox="0 0 409.6 189.6" aria-hidden="true"><path d="M55.6 148.2L20.8 148.2L20.8 79.4L0 79.4L0 50.4L20.8 50.4L20.8 44.2Q20.8 31.8 26.2 21.9Q31.6 12 41.7 6Q51.8 0 66 0L66 0Q76.6 0 84.6 3.5Q92.6 7 98.4 12.8L98.4 12.8L76.6 34.6Q75 32.8 72.7 31.9Q70.4 31.0 67.4 31.0L67.4 31.0Q62.0 31.0 58.8 34.2Q55.6 37.4 55.6 42.8L55.6 42.8L55.6 50.4L83.2 50.4L83.2 79.4L55.6 79.4L55.6 148.2ZM154.2 189.6L119.2 189.6L140.4 143.2L103.2 50.4L140.4 50.4L157.2 106.6L174 50.4L211.2 50.4L171 148.4L154.2 189.6ZM282.2 148.2L247.4 148.2L247.4 79.4L226.6 79.4L226.6 50.4L247.4 50.4L247.4 44.2Q247.4 31.8 252.8 21.9Q258.2 12 268.3 6Q278.4 0 292.6 0L292.6 0Q303.2 0 311.2 3.5Q319.2 7 325 12.8L325 12.8L303.2 34.6Q301.6 32.8 299.3 31.9Q297 31.0 294 31.0L294 31.0Q288.6 31.0 285.4 34.2Q282.2 37.4 282.2 42.8L282.2 42.8L282.2 50.4L309.8 50.4L309.8 79.4L282.2 79.4L282.2 148.2ZM388 148.2L353.2 148.2L353.2 79.4L331.6 79.4L331.6 50.4L353.2 50.4L353.2 10L388 10L388 50.4L409.6 50.4L409.6 79.4L388 79.4L388 148.2Z" fill="#dc5ad8"/><rect x="0" y="163.6" width="106" height="26" rx="13" fill="#dc5ad8"/><rect x="192" y="163.6" width="217.6" height="26" rx="13" fill="#3d3d4a"/><rect x="192" y="163.6" width="96" height="26" rx="13" fill="#dc5ad8"/></svg>
-              <div class="pills"><div><small>When</small><span>Any time <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div><small>Type</small><span>All types <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div class="cnt"><small>Events</small><span>5</span></div></div>
+              <div class="pills"><div><small>When</small><span>Any time <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div><small>Type</small><span>All types <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div class="cnt"><small>Events</small><span>7</span></div></div>
             </div>
             <div class="prev" aria-live="polite">
+              <div class="spot"><button type="button" data-step="-1" aria-label="Previous event here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span data-f="s">1 of 2 at Neon Cellar</span><button type="button" data-step="1" aria-label="Next event here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
               <div class="pcard">
-                <img src="assets/events/neon-cellar.webp" alt="" width="116" height="132" data-f="i">
+                <img src="assets/events/techno.webp" alt="" width="116" height="132" data-f="i">
                 <div class="in">
                   <div class="wh" data-f="w">FRI · 23:00</div>
-                  <h3 data-f="t">Techno Night</h3>
-                  <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true" data-f="k"><path d="M12 2.5v3"/><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13"/></svg><strong data-f="c">Party</strong><span data-f="p">· Centar</span></div>
+                  <h3 data-f="t">House &amp; Techno</h3>
+                  <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true" data-f="k"><path d="M12 2.5v3"/><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13"/></svg><strong data-f="c">Party</strong><span data-f="p">· Neon Cellar</span></div>
                   <div class="mt">
                     <div class="rw"><div class="ct"><span data-f="n">214</span><small data-f="m"> / 300 going</small></div><div class="lv" data-f="l" style="color:var(--green)">Busy</div></div>
                     <div class="track"><i data-f="b" style="width:71%;background:var(--green)"></i></div>
@@ -286,22 +292,26 @@
             <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20v-1.5C5 15.5 8.1 14 12 14s7 1.5 7 4.5V20"/></svg></i>Profile</div>
           </div>
         </div>
-        <p class="credit">Example events. Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</p>
+        <p class="credit">Example events and places. Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</p>
       </div>
     </div>
     <script>
       (function () {
         var ICONS = {"disco":"<path d=\"M12 2.5v3\"/><circle cx=\"12\" cy=\"13.5\" r=\"8\"/><path d=\"M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13\"/>","mic":"<path d=\"M9 4.5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z\"/><path d=\"M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7\"/>","ticket":"<path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z\"/><path d=\"M14.5 8v1.5M14.5 11.25v1.5M14.5 14.5V16\"/>"};
-        // d: days from today, so the dates on the page never look old.
+        // Made-up places and events. Never real venue names.
+        // PINS: x, y in assets/map.svg, name. E: at = pin, d = days from today.
+        var PINS = [[285,468,"Neon Cellar"],[185,330,"Little Stage"],[418,335,"Old Bazaar Courtyard"],[395,462,"Riverside Stage"],[255,285,"Rooftop 9"],[445,262,"Hall 8"]];
         var E = [
-          {"x":285,"y":468,"t":"Techno Night","k":"disco","c":"Party","p":"Centar","d":0,"h":"23:00","n":214,"m":300,"l":"Busy","q":"var(--green)","i":"neon-cellar"},
-          {"x":194,"y":365,"t":"Jazz & blues night","k":"mic","c":"Live music","p":"Debar Maalo","d":0,"h":"21:30","n":18,"m":60,"l":"Getting busy","q":"var(--lime)","i":"old-bazaar-courtyard"},
-          {"x":409,"y":339,"t":"Acoustic session","k":"mic","c":"Live music","p":"Old Bazaar","d":1,"h":"20:30","n":5,"m":80,"l":"Quiet so far","q":"var(--amber)","i":"karpos-hall"},
-          {"x":425,"y":485,"t":"Indie rock concert","k":"ticket","c":"Concert","p":"Novo Maalo","d":1,"h":"20:00","n":460,"m":500,"l":"Almost full","q":"var(--orange)","i":"riverside-stage"},
-          {"x":285,"y":272,"t":"Rooftop house party","k":"disco","c":"Party","p":"Chair","d":2,"h":"22:00","n":36,"m":120,"l":"Getting busy","q":"var(--lime)","i":"rooftop-9"}
+          {"at":0,"t":"House & Techno","k":"disco","c":"Party","d":0,"h":"23:00","n":214,"m":300,"l":"Busy","q":"var(--green)","i":"techno"},
+          {"at":0,"t":"Retro 80s & 90s","k":"disco","c":"Party","d":1,"h":"22:30","n":86,"m":300,"l":"Getting busy","q":"var(--lime)","i":"neon-cellar"},
+          {"at":1,"t":"Acoustic Open Mic","k":"mic","c":"Live music","d":0,"h":"21:00","n":24,"m":60,"l":"Getting busy","q":"var(--lime)","i":"acoustic"},
+          {"at":2,"t":"Courtyard Jazz","k":"mic","c":"Live music","d":0,"h":"20:30","n":61,"m":80,"l":"Busy","q":"var(--green)","i":"old-bazaar-courtyard"},
+          {"at":3,"t":"Rock by the River","k":"ticket","c":"Concert","d":1,"h":"20:00","n":460,"m":500,"l":"Almost full","q":"var(--orange)","i":"riverside-stage"},
+          {"at":4,"t":"Rooftop R&B","k":"disco","c":"Party","d":2,"h":"22:00","n":14,"m":120,"l":"Quiet so far","q":"var(--amber)","i":"rooftop-9"},
+          {"at":5,"t":"Indie Bands Live","k":"ticket","c":"Concert","d":2,"h":"21:00","n":800,"m":800,"l":"Full","q":"#ef4444","i":"concert"}
         ];
         var root = document.getElementById('map');
-        var view = root.querySelector('.view'), world = root.querySelector('.world'), prev = root.querySelector('.prev');
+        var view = root.querySelector('.view'), world = root.querySelector('.world'), prev = root.querySelector('.prev'), spot = root.querySelector('.spot'), current;
         var DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
         var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
         var Z = 1.25;
@@ -319,25 +329,36 @@
           f('t').textContent = e.t;
           f('k').innerHTML = ICONS[e.k];
           f('c').textContent = e.c;
-          f('p').textContent = '· ' + e.p;
+          f('p').textContent = '· ' + PINS[e.at][2];
           f('n').textContent = e.n;
           f('m').textContent = ' / ' + e.m + ' going';
           f('l').textContent = e.l;
           f('l').style.color = e.q;
           f('b').style.width = Math.round(100 * e.n / e.m) + '%';
           f('b').style.background = e.q;
+          // Several events at one place: ‹ 1 of 2 at … ›, like the app.
+          var here = E.filter(function (x) { return x.at === e.at; });
+          spot.hidden = here.length < 2;
+          f('s').textContent = (here.indexOf(e) + 1) + ' of ' + here.length + ' at ' + PINS[e.at][2];
+          current = e;
           prev.hidden = false;
         }
-        function focusPin(e) {
+        function focusPin(p) {
           var w = view.clientWidth, h = view.clientHeight;
-          world.style.transform = 'translate(' + clamp(w / 2 - e.x * Z, w, 620) + 'px,' + clamp(h * 0.43 - e.y * Z, h, 900) + 'px) scale(' + Z + ')';
+          world.style.transform = 'translate(' + clamp(w / 2 - p[0] * Z, w, 620) + 'px,' + clamp(h * 0.41 - p[1] * Z, h, 900) + 'px) scale(' + Z + ')';
         }
         root.querySelectorAll('.gpin').forEach(function (p) {
           p.addEventListener('click', function (ev) {
             ev.stopPropagation();
-            var e = E[p.getAttribute('data-i')];
-            show(e);
-            focusPin(e);
+            var i = Number(p.getAttribute('data-i'));
+            show(E.filter(function (e) { return e.at === i; })[0]);
+            focusPin(PINS[i]);
+          });
+        });
+        spot.querySelectorAll('button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var here = E.filter(function (e) { return e.at === current.at; });
+            show(here[(here.indexOf(current) + Number(b.getAttribute('data-step')) + here.length) % here.length]);
           });
         });
         root.querySelector('.x').addEventListener('click', function () { prev.hidden = true; });
