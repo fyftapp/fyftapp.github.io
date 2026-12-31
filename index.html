@@ -75,6 +75,61 @@
   .track { height:6px; border-radius:3px; background:var(--track); margin-top:6px; overflow:hidden; }
   .track i { display:block; height:100%; border-radius:3px; }
 
+  /* map section: the app's Map tab (app/(tabs)/index.tsx, components/PartyCard.tsx) */
+  .mapsec { display:grid; grid-template-columns:minmax(0,1fr) 364px; gap:64px; align-items:center; }
+  @media (max-width:860px) { .mapsec { grid-template-columns:minmax(0,1fr); gap:8px; } .mapsec .phoneside { justify-self:center; } }
+  .phoneside { width:364px; max-width:100%; min-width:0; }
+  .mapsec ul { list-style:none; padding:0; margin:0; }
+  .mapsec li { display:flex; gap:12px; align-items:center; padding:10px 0; }
+  .mapsec li svg { flex:none; width:22px; height:22px; stroke:var(--bright); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .app { position:relative; height:724px; background:#0b0b0f; border:12px solid #1f1f27; border-radius:46px; overflow:hidden; box-shadow:0 40px 120px rgba(220,90,216,.22), 0 0 0 1px #2c2c36; line-height:1.3; font-size:13px; }
+  .app svg { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .view { position:absolute; inset:0 0 62px; overflow:hidden; background:#15151b; }
+  .world { position:absolute; left:0; top:0; width:620px; height:900px; transform-origin:0 0; transform:translate(-140px,-119px); transition:transform .5s ease; background:url(assets/map.svg) 0 0/620px 900px; }
+  .world b { position:absolute; transform:translate(-50%,-50%); color:#8e8e9a; font-size:11px; font-weight:600; white-space:nowrap; text-shadow:0 0 3px #0b0b0f,0 0 3px #0b0b0f; }
+  .gpin { position:absolute; width:44px; height:48px; margin:-46px 0 0 -22px; padding:0; border:0; background:none; cursor:pointer; }
+  .gpin svg { display:block; width:27px; height:43px; margin:3px auto 0; pointer-events:none; }
+  .gpin:focus-visible { outline:2px solid var(--text); border-radius:8px; }
+  .apptop { position:absolute; left:16px; right:16px; top:20px; }
+  .apptop .lg { height:20px; display:block; }
+  .pills { display:flex; gap:6px; margin-top:8px; }
+  .pills div { flex:1; min-width:0; background:rgba(11,11,15,.86); border:1px solid #4a2748; border-radius:999px; padding:4px 12px; }
+  .pills div.cnt { flex:none; text-align:center; padding:4px 14px; }
+  .pills small { display:block; color:#8e8e9a; font-size:11px; font-weight:600; line-height:14px; }
+  .pills span { display:flex; justify-content:space-between; align-items:center; color:var(--soft); font-weight:700; line-height:17px; white-space:nowrap; }
+  .pills .cnt span { display:block; color:var(--bright); }
+  .pills svg { width:13px; height:13px; stroke:#8e8e9a; }
+  .prev { position:absolute; left:16px; right:16px; bottom:12px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+  .prev[hidden] { display:none; }
+  .pcard { display:flex; min-height:132px; background:#15151b; border:1px solid #4a2748; border-radius:16px; overflow:hidden; margin-bottom:12px; }
+  .pcard img { width:116px; height:auto; align-self:stretch; flex:none; object-fit:cover; background:#1d1d25; }
+  .pcard .in { flex:1; min-width:0; padding:12px; display:flex; flex-direction:column; gap:4px; }
+  .pcard .wh { color:var(--bright); font-size:12px; font-weight:700; letter-spacing:.5px; }
+  .pcard h3 { font-size:17px; font-weight:700; letter-spacing:0; line-height:1.25; }
+  .pcard .pl { display:flex; align-items:center; gap:4px; color:#8e8e9a; white-space:nowrap; overflow:hidden; }
+  .pcard .pl svg { width:13px; height:13px; stroke:var(--bright); flex:none; }
+  .pcard .pl strong { color:var(--soft); }
+  .pcard .pl span { overflow:hidden; text-overflow:ellipsis; }
+  .pcard .mt { margin-top:auto; padding-top:8px; border-top:1px solid #4a2748; }
+  .pcard .rw { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:6px; }
+  .pcard .ct { color:var(--text); font-size:21px; font-weight:800; letter-spacing:-.5px; }
+  .pcard .ct small { color:#8e8e9a; font-size:13px; font-weight:600; letter-spacing:0; }
+  .pcard .lv { font-weight:800; }
+  .pcard .track i { transition:width .3s ease; }
+  .more { display:flex; justify-content:center; align-items:center; gap:6px; background:#1d1d25; border:1px solid var(--accent); border-radius:14px; padding:12px; color:#fff; font-size:15px; font-weight:700; line-height:20px; }
+  .more svg { width:16px; height:16px; stroke:var(--bright); }
+  .x { position:absolute; top:-10px; right:-6px; width:30px; height:30px; border-radius:50%; background:#15151b; border:1px solid #4a2748; display:grid; place-items:center; padding:0; cursor:pointer; }
+  .x svg { width:14px; height:14px; stroke:var(--text); }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:62px; background:#0b0b0f; border-top:1px solid #4a2748; display:flex; padding:4px 0 6px; }
+  .tabbar div { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; color:#8e8e9a; font-size:11px; font-weight:600; }
+  .tabbar i { border:1px solid transparent; border-radius:14px; padding:2px 16px; line-height:0; }
+  .tabbar svg { width:25px; height:25px; stroke:currentColor; }
+  .tabbar .on { color:var(--text); }
+  .tabbar .on i { background:#1d1d25; border-color:var(--accent); }
+  .credit { color:var(--muted); font-size:12px; text-align:center; margin:14px 0 0; }
+  @media (max-width:420px) { .phoneside { width:calc(100% + 24px); max-width:none; margin:0 -12px; } .app { border-width:8px; } }
+  @media (prefers-reduced-motion:reduce) { .world,.pcard .track i { transition:none; } }
+
   /* sections */
   section { padding:88px 0; }
   section.alt { background:linear-gradient(180deg,#0f0d14,#0b0b0f); border-top:1px solid #1a1620; border-bottom:1px solid #1a1620; }
@@ -128,6 +183,7 @@
       <svg class="logo" viewBox="0 0 409.6 189.6" role="img" aria-label="fyft"><path d="M55.6 148.2L20.8 148.2L20.8 79.4L0 79.4L0 50.4L20.8 50.4L20.8 44.2Q20.8 31.8 26.2 21.9Q31.6 12 41.7 6Q51.8 0 66 0L66 0Q76.6 0 84.6 3.5Q92.6 7 98.4 12.8L98.4 12.8L76.6 34.6Q75 32.8 72.7 31.9Q70.4 31.0 67.4 31.0L67.4 31.0Q62.0 31.0 58.8 34.2Q55.6 37.4 55.6 42.8L55.6 42.8L55.6 50.4L83.2 50.4L83.2 79.4L55.6 79.4L55.6 148.2ZM154.2 189.6L119.2 189.6L140.4 143.2L103.2 50.4L140.4 50.4L157.2 106.6L174 50.4L211.2 50.4L171 148.4L154.2 189.6ZM282.2 148.2L247.4 148.2L247.4 79.4L226.6 79.4L226.6 50.4L247.4 50.4L247.4 44.2Q247.4 31.8 252.8 21.9Q258.2 12 268.3 6Q278.4 0 292.6 0L292.6 0Q303.2 0 311.2 3.5Q319.2 7 325 12.8L325 12.8L303.2 34.6Q301.6 32.8 299.3 31.9Q297 31.0 294 31.0L294 31.0Q288.6 31.0 285.4 34.2Q282.2 37.4 282.2 42.8L282.2 42.8L282.2 50.4L309.8 50.4L309.8 79.4L282.2 79.4L282.2 148.2ZM388 148.2L353.2 148.2L353.2 79.4L331.6 79.4L331.6 50.4L353.2 50.4L353.2 10L388 10L388 50.4L409.6 50.4L409.6 79.4L388 79.4L388 148.2Z" fill="#dc5ad8"/><rect x="0" y="163.6" width="106" height="26" rx="13" fill="#dc5ad8"/><rect x="192" y="163.6" width="217.6" height="26" rx="13" fill="#3d3d4a"/><rect x="192" y="163.6" width="96" height="26" rx="13" fill="#dc5ad8"/></svg>
     </a>
     <nav>
+      <a href="#map">Map</a>
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#clubs">For clubs</a>
       <a href="https://www.instagram.com/fyftapp/" rel="noopener">Instagram</a>
@@ -147,7 +203,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
             Follow @fyftapp
           </a>
-          <a class="btn ghost" href="#how">How it works</a>
+          <a class="btn ghost" href="#map">See the map</a>
         </div>
         <p class="note">Coming soon to Android and iPhone. Free. 18+.</p>
       </div>
@@ -176,6 +232,121 @@
       </div>
     </div>
   </section>
+
+  <!-- map:start -->
+  <section id="map">
+    <div class="wrap mapsec">
+      <div>
+        <div class="eyebrow">On the map</div>
+        <h2>See where the night is happening</h2>
+        <p class="sub" style="margin-bottom:20px">Every place with an event is a pin. Tap one to see what is on and how many people are going.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Parties, concerts and live music around you</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>The crowd meter on every event</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Filter by night: tonight, this weekend or any date</span></li>
+        </ul>
+        <p class="note">Try it: tap a pin on the phone.</p>
+      </div>
+      <div class="phoneside">
+        <div class="app" role="group" aria-label="Example of the Fyft map">
+          <div class="view">
+            <!-- x/y: pixels in assets/map.svg (scripts/make-site-map.js --at lat,lon). Never real venue names. -->
+            <div class="world">
+              <b style="left:318px;top:522px">Centar</b><b style="left:196px;top:315px">Debar Maalo</b><b style="left:400px;top:290px">Old Bazaar</b><b style="left:425px;top:512px">Novo Maalo</b>
+              <button class="gpin" type="button" data-i="0" style="left:285px;top:468px" aria-label="Techno Night"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="1" style="left:194px;top:365px" aria-label="Jazz &amp; blues night"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="2" style="left:409px;top:339px" aria-label="Acoustic session"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="3" style="left:425px;top:485px" aria-label="Indie rock concert"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+              <button class="gpin" type="button" data-i="4" style="left:285px;top:272px" aria-label="Rooftop house party"><svg viewBox="-13.5 -42 27 43" aria-hidden="true"><path d="M0 0C-1.6-9.5-12.5-16.5-12.5-28.5A12.5 12.5 0 1 1 12.5-28.5C12.5-16.5 1.6-9.5 0 0Z" fill="#dc5ad8" stroke="#8f2f8c"/><circle cy="-28.5" r="4.6" fill="#5c1f5a"/></svg></button>
+            </div>
+            <div class="apptop" aria-hidden="true">
+              <svg class="lg" viewBox="0 0 409.6 189.6" aria-hidden="true"><path d="M55.6 148.2L20.8 148.2L20.8 79.4L0 79.4L0 50.4L20.8 50.4L20.8 44.2Q20.8 31.8 26.2 21.9Q31.6 12 41.7 6Q51.8 0 66 0L66 0Q76.6 0 84.6 3.5Q92.6 7 98.4 12.8L98.4 12.8L76.6 34.6Q75 32.8 72.7 31.9Q70.4 31.0 67.4 31.0L67.4 31.0Q62.0 31.0 58.8 34.2Q55.6 37.4 55.6 42.8L55.6 42.8L55.6 50.4L83.2 50.4L83.2 79.4L55.6 79.4L55.6 148.2ZM154.2 189.6L119.2 189.6L140.4 143.2L103.2 50.4L140.4 50.4L157.2 106.6L174 50.4L211.2 50.4L171 148.4L154.2 189.6ZM282.2 148.2L247.4 148.2L247.4 79.4L226.6 79.4L226.6 50.4L247.4 50.4L247.4 44.2Q247.4 31.8 252.8 21.9Q258.2 12 268.3 6Q278.4 0 292.6 0L292.6 0Q303.2 0 311.2 3.5Q319.2 7 325 12.8L325 12.8L303.2 34.6Q301.6 32.8 299.3 31.9Q297 31.0 294 31.0L294 31.0Q288.6 31.0 285.4 34.2Q282.2 37.4 282.2 42.8L282.2 42.8L282.2 50.4L309.8 50.4L309.8 79.4L282.2 79.4L282.2 148.2ZM388 148.2L353.2 148.2L353.2 79.4L331.6 79.4L331.6 50.4L353.2 50.4L353.2 10L388 10L388 50.4L409.6 50.4L409.6 79.4L388 79.4L388 148.2Z" fill="#dc5ad8"/><rect x="0" y="163.6" width="106" height="26" rx="13" fill="#dc5ad8"/><rect x="192" y="163.6" width="217.6" height="26" rx="13" fill="#3d3d4a"/><rect x="192" y="163.6" width="96" height="26" rx="13" fill="#dc5ad8"/></svg>
+              <div class="pills"><div><small>When</small><span>Any time <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div><small>Type</small><span>All types <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div class="cnt"><small>Events</small><span>5</span></div></div>
+            </div>
+            <div class="prev" aria-live="polite">
+              <div class="pcard">
+                <img src="assets/events/neon-cellar.webp" alt="" width="116" height="132" data-f="i">
+                <div class="in">
+                  <div class="wh" data-f="w">FRI · 23:00</div>
+                  <h3 data-f="t">Techno Night</h3>
+                  <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true" data-f="k"><path d="M12 2.5v3"/><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13"/></svg><strong data-f="c">Party</strong><span data-f="p">· Centar</span></div>
+                  <div class="mt">
+                    <div class="rw"><div class="ct"><span data-f="n">214</span><small data-f="m"> / 300 going</small></div><div class="lv" data-f="l" style="color:var(--green)">Busy</div></div>
+                    <div class="track"><i data-f="b" style="width:71%;background:var(--green)"></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="more" aria-hidden="true">Show more details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <button class="x" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+            </div>
+          </div>
+          <div class="tabbar" aria-hidden="true">
+            <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></i>Events</div>
+            <div class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i>Map</div>
+            <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20v-1.5C5 15.5 8.1 14 12 14s7 1.5 7 4.5V20"/></svg></i>Profile</div>
+          </div>
+        </div>
+        <p class="credit">Example events. Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var ICONS = {"disco":"<path d=\"M12 2.5v3\"/><circle cx=\"12\" cy=\"13.5\" r=\"8\"/><path d=\"M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13\"/>","mic":"<path d=\"M9 4.5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z\"/><path d=\"M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M8.5 21h7\"/>","ticket":"<path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z\"/><path d=\"M14.5 8v1.5M14.5 11.25v1.5M14.5 14.5V16\"/>"};
+        // d: days from today, so the dates on the page never look old.
+        var E = [
+          {"x":285,"y":468,"t":"Techno Night","k":"disco","c":"Party","p":"Centar","d":0,"h":"23:00","n":214,"m":300,"l":"Busy","q":"var(--green)","i":"neon-cellar"},
+          {"x":194,"y":365,"t":"Jazz & blues night","k":"mic","c":"Live music","p":"Debar Maalo","d":0,"h":"21:30","n":18,"m":60,"l":"Getting busy","q":"var(--lime)","i":"old-bazaar-courtyard"},
+          {"x":409,"y":339,"t":"Acoustic session","k":"mic","c":"Live music","p":"Old Bazaar","d":1,"h":"20:30","n":5,"m":80,"l":"Quiet so far","q":"var(--amber)","i":"karpos-hall"},
+          {"x":425,"y":485,"t":"Indie rock concert","k":"ticket","c":"Concert","p":"Novo Maalo","d":1,"h":"20:00","n":460,"m":500,"l":"Almost full","q":"var(--orange)","i":"riverside-stage"},
+          {"x":285,"y":272,"t":"Rooftop house party","k":"disco","c":"Party","p":"Chair","d":2,"h":"22:00","n":36,"m":120,"l":"Getting busy","q":"var(--lime)","i":"rooftop-9"}
+        ];
+        var root = document.getElementById('map');
+        var view = root.querySelector('.view'), world = root.querySelector('.world'), prev = root.querySelector('.prev');
+        var DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        var Z = 1.25;
+        function f(k) { return root.querySelector('[data-f="' + k + '"]'); }
+        function when(e) {
+          var d = new Date();
+          d.setDate(d.getDate() + e.d);
+          return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' · ' + e.h;
+        }
+        function clamp(v, size, map) { return Math.min(0, Math.max(size - map * Z, v)); }
+        // Like the app: the tapped pin is centred, a bit above the card.
+        function show(e) {
+          f('i').src = 'assets/events/' + e.i + '.webp';
+          f('w').textContent = when(e);
+          f('t').textContent = e.t;
+          f('k').innerHTML = ICONS[e.k];
+          f('c').textContent = e.c;
+          f('p').textContent = '· ' + e.p;
+          f('n').textContent = e.n;
+          f('m').textContent = ' / ' + e.m + ' going';
+          f('l').textContent = e.l;
+          f('l').style.color = e.q;
+          f('b').style.width = Math.round(100 * e.n / e.m) + '%';
+          f('b').style.background = e.q;
+          prev.hidden = false;
+        }
+        function focusPin(e) {
+          var w = view.clientWidth, h = view.clientHeight;
+          world.style.transform = 'translate(' + clamp(w / 2 - e.x * Z, w, 620) + 'px,' + clamp(h * 0.43 - e.y * Z, h, 900) + 'px) scale(' + Z + ')';
+        }
+        root.querySelectorAll('.gpin').forEach(function (p) {
+          p.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var e = E[p.getAttribute('data-i')];
+            show(e);
+            focusPin(e);
+          });
+        });
+        root.querySelector('.x').addEventListener('click', function () { prev.hidden = true; });
+        world.addEventListener('click', function () { prev.hidden = true; });
+        show(E[0]);
+      })();
+    </script>
+  </section>
+  <!-- map:end -->
 
   <section id="how" class="alt">
     <div class="wrap">
@@ -221,7 +392,7 @@
         <h2>Fill your night, not just your feed</h2>
         <p class="sub" style="margin-bottom:24px">Post your events on Fyft for free and reach people in Skopje who are deciding where to go tonight.</p>
         <ul>
-          <li>Free to list your events, with a verified badge for real venues</li>
+          <li>Free to list your events</li>
           <li>See how many people are going before the doors open</li>
           <li>Your followers get a push when you post a new event</li>
           <li>Featured in our weekly "This weekend in Skopje" posts</li>
