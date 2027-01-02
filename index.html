@@ -99,29 +99,37 @@
   .pills span { display:flex; justify-content:space-between; align-items:center; color:var(--soft); font-weight:700; line-height:17px; white-space:nowrap; }
   .pills .cnt span { display:block; color:var(--bright); }
   .pills svg { width:13px; height:13px; stroke:#8e8e9a; }
-  .prev { position:absolute; left:16px; right:16px; bottom:12px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
+  .prev { position:absolute; left:16px; right:16px; bottom:0; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)); }
   .prev[hidden] { display:none; }
-  .spot { display:flex; align-items:center; gap:12px; width:max-content; margin:0 auto 6px; padding:4px 6px; border-radius:999px; background:rgba(11,11,15,.86); border:1px solid #4a2748; color:var(--text); font-weight:700; }
-  .spot[hidden] { display:none; }
-  .spot button { width:28px; height:28px; border:0; border-radius:50%; background:#15151b; display:grid; place-items:center; padding:0; cursor:pointer; }
-  .spot svg { width:16px; height:16px; stroke:var(--text); }
-  .pcard { display:flex; min-height:132px; background:#15151b; border:1px solid #4a2748; border-radius:16px; overflow:hidden; margin-bottom:12px; }
-  .pcard img { width:116px; height:auto; align-self:stretch; flex:none; object-fit:cover; background:#1d1d25; }
+  /* Several events at one place: swipe the cards, dots below (components/SpotSwiper.tsx). */
+  .cards { display:flex; gap:8px; margin:0 -16px; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 16px; scrollbar-width:none; }
+  .cards::-webkit-scrollbar { display:none; }
+  .cards .pcard { flex:0 0 100%; scroll-snap-align:start; }
+  .cards.many .pcard { flex-basis:calc(100% - 16px); }
+  .cards.many { cursor:grab; user-select:none; }
+  .cards.drag { scroll-snap-type:none; cursor:grabbing; }
+  .dots { display:flex; width:max-content; margin:0 auto 12px; padding:0 7px; border-radius:999px; background:rgba(11,11,15,.86); }
+  .dots[hidden] { display:none; }
+  .dots button { border:0; background:none; padding:8px 3px; cursor:pointer; display:block; }
+  .dots i { display:block; width:7px; height:7px; border-radius:4px; background:rgba(255,255,255,.35); }
+  .dots [aria-current] i { width:18px; background:#dc5ad8; }
+  .pcard { display:flex; flex-direction:column; background:#15151b; border:1px solid #4a2748; border-radius:16px; overflow:hidden; margin-bottom:12px; }
+  .pcb { flex:1; display:flex; min-height:132px; }
+  /* Swiped cards all get the tallest one's height, so everything stays on one line. */
+  .pcard img { width:88px; height:auto; align-self:stretch; flex:none; object-fit:cover; background:#1d1d25; }
   .pcard .in { flex:1; min-width:0; padding:12px; display:flex; flex-direction:column; gap:4px; }
   .pcard .wh { color:var(--bright); font-size:12px; font-weight:700; letter-spacing:.5px; }
-  .pcard h3 { font-size:17px; font-weight:700; letter-spacing:0; line-height:1.25; }
+  .pcard h3 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:17px; font-weight:700; letter-spacing:0; line-height:1.25; }
   .pcard .pl { display:flex; align-items:center; gap:4px; color:#8e8e9a; white-space:nowrap; overflow:hidden; }
   .pcard .pl svg { width:13px; height:13px; stroke:var(--bright); flex:none; }
   .pcard .pl strong { color:var(--soft); }
   .pcard .pl span { overflow:hidden; text-overflow:ellipsis; }
   .pcard .mt { margin-top:auto; padding-top:8px; border-top:1px solid #4a2748; }
   .pcard .rw { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:6px; }
-  .pcard .ct { color:var(--text); font-size:21px; font-weight:800; letter-spacing:-.5px; }
-  .pcard .ct small { color:#8e8e9a; font-size:13px; font-weight:600; letter-spacing:0; }
-  .pcard .lv { font-weight:800; }
+  .pcard .ct { color:var(--text); font-size:19px; font-weight:800; letter-spacing:-.5px; }
+  .pcard .ct small { color:#8e8e9a; font-size:12px; font-weight:600; letter-spacing:0; }
+  .pcard .lv { font-size:12px; font-weight:800; }
   .pcard .track i { transition:width .3s ease; }
-  .more { display:flex; justify-content:center; align-items:center; gap:6px; background:#1d1d25; border:1px solid var(--accent); border-radius:14px; padding:12px; color:#fff; font-size:15px; font-weight:700; line-height:20px; }
-  .more svg { width:16px; height:16px; stroke:var(--bright); }
   .x { position:absolute; top:-10px; right:-6px; width:30px; height:30px; border-radius:50%; background:#15151b; border:1px solid #4a2748; display:grid; place-items:center; padding:0; cursor:pointer; }
   .x svg { width:14px; height:14px; stroke:var(--text); }
   .tabbar { position:absolute; left:0; right:0; bottom:0; height:62px; background:#0b0b0f; border-top:1px solid #4a2748; display:flex; padding:4px 0 6px; }
@@ -249,7 +257,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>The crowd meter on every event</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Filter by night: tonight, this weekend or any date</span></li>
         </ul>
-        <p class="note">Try it: tap a pin on the phone, or use the arrows when a place has more than one event.</p>
+        <p class="note">Try it: tap a pin on the phone, and swipe the card when a place has more than one event.</p>
       </div>
       <div class="phoneside">
         <div class="app" role="group" aria-label="Example of the Fyft map">
@@ -269,20 +277,23 @@
               <div class="pills"><div><small>When</small><span>Any time <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div><small>Type</small><span>All types <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div class="cnt"><small>Events</small><span>7</span></div></div>
             </div>
             <div class="prev" aria-live="polite">
-              <div class="spot"><button type="button" data-step="-1" aria-label="Previous event here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span data-f="s">1 of 2 at Neon Cellar</span><button type="button" data-step="1" aria-label="Next event here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-              <div class="pcard">
-                <img src="assets/events/techno.webp" alt="" width="116" height="132" data-f="i">
-                <div class="in">
-                  <div class="wh" data-f="w">FRI · 23:00</div>
-                  <h3 data-f="t">House &amp; Techno</h3>
-                  <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true" data-f="k"><path d="M12 2.5v3"/><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13"/></svg><strong data-f="c">Party</strong><span data-f="p">· Neon Cellar</span></div>
-                  <div class="mt">
-                    <div class="rw"><div class="ct"><span data-f="n">214</span><small data-f="m"> / 300 going</small></div><div class="lv" data-f="l" style="color:var(--green)">Busy</div></div>
-                    <div class="track"><i data-f="b" style="width:71%;background:var(--green)"></i></div>
+              <div class="cards">
+                <div class="pcard">
+                  <div class="pcb">
+                    <img src="assets/events/techno.webp" alt="" width="116" height="132" data-f="i">
+                    <div class="in">
+                      <div class="wh" data-f="w">FRI · 23:00</div>
+                      <h3 data-f="t">House &amp; Techno</h3>
+                      <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true" data-f="k"><path d="M12 2.5v3"/><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M12 5.5c-3 2.5-3 13.5 0 16M12 5.5c3 2.5 3 13.5 0 16M5.5 9h13M5.5 18h13"/></svg><strong data-f="c">Party</strong><span data-f="p">· Neon Cellar</span></div>
+                      <div class="mt">
+                        <div class="rw"><div class="ct"><span data-f="n">214</span><small data-f="m"> / 300 going</small></div><div class="lv" data-f="l" style="color:var(--green)">Busy</div></div>
+                        <div class="track"><i data-f="b" style="width:71%;background:var(--green)"></i></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="more" aria-hidden="true">Show more details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="dots" hidden></div>
               <button class="x" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
             </div>
           </div>
@@ -311,19 +322,20 @@
           {"at":5,"t":"Indie Bands Live","k":"ticket","c":"Concert","d":2,"h":"21:00","n":800,"m":800,"l":"Full","q":"#ef4444","i":"concert"}
         ];
         var root = document.getElementById('map');
-        var view = root.querySelector('.view'), world = root.querySelector('.world'), prev = root.querySelector('.prev'), spot = root.querySelector('.spot'), current;
+        var view = root.querySelector('.view'), world = root.querySelector('.world'), prev = root.querySelector('.prev'), cards = root.querySelector('.cards'), dots = root.querySelector('.dots');
+        var blank = cards.querySelector('.pcard').cloneNode(true);
         var DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
         var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-        var Z = 1.25;
-        function f(k) { return root.querySelector('[data-f="' + k + '"]'); }
+        var Z = 1.25, CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
         function when(e) {
           var d = new Date();
           d.setDate(d.getDate() + e.d);
           return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' · ' + e.h;
         }
         function clamp(v, size, map) { return Math.min(0, Math.max(size - map * Z, v)); }
-        // Like the app: the tapped pin is centred, a bit above the card.
-        function show(e) {
+        function makeCard(e) {
+          var el = blank.cloneNode(true);
+          function f(k) { return el.querySelector('[data-f="' + k + '"]'); }
           f('i').src = 'assets/events/' + e.i + '.webp';
           f('w').textContent = when(e);
           f('t').textContent = e.t;
@@ -336,13 +348,58 @@
           f('l').style.color = e.q;
           f('b').style.width = Math.round(100 * e.n / e.m) + '%';
           f('b').style.background = e.q;
-          // Several events at one place: ‹ 1 of 2 at … ›, like the app.
-          var here = E.filter(function (x) { return x.at === e.at; });
-          spot.hidden = here.length < 2;
-          f('s').textContent = (here.indexOf(e) + 1) + ' of ' + here.length + ' at ' + PINS[e.at][2];
-          current = e;
-          prev.hidden = false;
+          f('i').draggable = false;
+          return el;
         }
+        // All events at one place, soonest first, like the app.
+        function show(at) {
+          var here = E.filter(function (e) { return e.at === at; });
+          cards.replaceChildren.apply(cards, here.map(makeCard));
+          cards.classList.toggle('many', here.length > 1);
+          dots.hidden = here.length < 2;
+          dots.replaceChildren.apply(dots, here.map(function (e, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Event ' + (i + 1) + ' of ' + here.length + ' at ' + PINS[at][2]);
+            b.appendChild(document.createElement('i'));
+            b.addEventListener('click', function () { slide(i); });
+            return b;
+          }));
+          prev.hidden = false;
+          cards.scrollLeft = 0;
+          mark();
+        }
+        function step() { return cards.children.length > 1 ? cards.children[1].offsetLeft - cards.children[0].offsetLeft : 1; }
+        function slide(i) { cards.scrollTo({ left: i * step(), behavior: CALM ? 'auto' : 'smooth' }); }
+        function mark() {
+          var on = Math.min(dots.children.length - 1, Math.round(cards.scrollLeft / step()));
+          Array.prototype.forEach.call(dots.children, function (b, i) {
+            if (i === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+          });
+        }
+        cards.addEventListener('scroll', mark);
+        // Fingers and trackpads scroll by themselves; a mouse has to drag.
+        var drag = null;
+        cards.addEventListener('pointerdown', function (ev) {
+          if (ev.pointerType !== 'mouse' || ev.button || cards.children.length < 2) return;
+          drag = { x: ev.clientX, left: cards.scrollLeft, from: Math.round(cards.scrollLeft / step()) };
+          cards.classList.add('drag');
+          cards.setPointerCapture(ev.pointerId);
+        });
+        cards.addEventListener('pointermove', function (ev) {
+          if (drag) cards.scrollLeft = drag.left - (ev.clientX - drag.x);
+        });
+        function drop(ev) {
+          if (!drag) return;
+          var dx = ev.clientX - drag.x, to = drag.from + (dx < -40 ? 1 : dx > 40 ? -1 : 0);
+          drag = null;
+          slide(Math.max(0, Math.min(cards.children.length - 1, to)));
+          // Snapping comes back after the slide, or it would jump.
+          setTimeout(function () { if (!drag) cards.classList.remove('drag'); }, 450);
+        }
+        cards.addEventListener('pointerup', drop);
+        cards.addEventListener('pointercancel', drop);
+        // Like the app: the tapped pin is centred, a bit above the card.
         function focusPin(p) {
           var w = view.clientWidth, h = view.clientHeight;
           world.style.transform = 'translate(' + clamp(w / 2 - p[0] * Z, w, 620) + 'px,' + clamp(h * 0.41 - p[1] * Z, h, 900) + 'px) scale(' + Z + ')';
@@ -351,19 +408,13 @@
           p.addEventListener('click', function (ev) {
             ev.stopPropagation();
             var i = Number(p.getAttribute('data-i'));
-            show(E.filter(function (e) { return e.at === i; })[0]);
+            show(i);
             focusPin(PINS[i]);
-          });
-        });
-        spot.querySelectorAll('button').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var here = E.filter(function (e) { return e.at === current.at; });
-            show(here[(here.indexOf(current) + Number(b.getAttribute('data-step')) + here.length) % here.length]);
           });
         });
         root.querySelector('.x').addEventListener('click', function () { prev.hidden = true; });
         world.addEventListener('click', function () { prev.hidden = true; });
-        show(E[0]);
+        show(0);
       })();
     </script>
   </section>
